@@ -23,7 +23,7 @@ require("lazy").setup({
     { import = "plugins.ui" },
   },
   defaults = {
-    lazy = true, -- Plugins are lazy-loaded by default unless they declare lazy = false
+    lazy = true, -- Plugins are lazy-loaded by default unless they declare lazy = false. Or use trigger (event, cmd, ft, keys)
     version = false, -- Always use the latest git commit
   },
   install = {

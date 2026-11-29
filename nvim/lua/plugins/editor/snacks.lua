@@ -75,6 +75,10 @@ return {
             },
           },
         },
+        -- Prioritize focus on the list for navigation, instead of input prompt
+        select = {
+          focus = "list",
+        },
       },
     },
     words = { enabled = false },

@@ -4,7 +4,7 @@ local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 vim.api.nvim_create_autocmd({ "BufEnter", "FileType" }, {
   group = augroup,
   desc = "Disable automatic comment continuation",
-  callback = function()
+  callback = function(args)
     vim.opt_local.formatoptions:remove({ "c", "r", "o" })
   end,
 })
@@ -58,6 +58,16 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     vim.opt_local.wrap = true
     vim.opt_local.spell = true
+  end,
+})
+
+-- Disable autocompletion built-in from neovim 0.12 in Snacks picket input buffers
+vim.api.nvim_create_autocmd("FileType", {
+  group = augroup,
+  pattern = { "snacks_picker_input" },
+  desc = "Disable autocompletion in Snacks picker input",
+  callback = function(args)
+    vim.bo[args.buf].complete = ""
   end,
 })
 
@@ -116,11 +126,28 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   group = augroup,
   pattern = "*",
   desc = "Style Snacks dashboard header",
-  callback = function()
+  callback = function(args)
+    -- Assign global variable for colorscheme that applied
+    if args.match ~= "" and not vim.g.colors_name ~= "" then
+      vim.g.colors_name = args.match
+    end
     vim.api.nvim_set_hl(0, "SnacksDashboardHeader", {
       fg = "#BD0F72",
       bold = true,
       force = true,
     })
   end,
+})
+
+-- Custom command to switch back and forth my colorschemes (Markdown only)
+vim.api.nvim_create_user_command("SC", function()
+  if vim.g.colors_name == "solarized-osaka" and vim.bo[vim.api.nvim_get_current_buf()].filetype == "markdown" then
+    vim.cmd("colorscheme kanagawa-dragon")
+    vim.print("Switched to kanagawa-dragon colorscheme")
+  else
+    vim.cmd("colorscheme solarized-osaka")
+    vim.print("Switched to solarized-osaka colorscheme")
+  end
+end, {
+  desc = "Switch to kanagawa-dragon colorscheme",
 })

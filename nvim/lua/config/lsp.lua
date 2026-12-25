@@ -80,5 +80,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
         apply = true,
       })
     end, "Organize imports")
+
+    -- Alternative LSP keymaps using Snacks
+    bmap("n", "gri", function()
+      Snacks.picker.lsp_implementations()
+    end, "LSP implementations (Snacks)")
+    bmap("n", "grr", function()
+      Snacks.picker.lsp_references()
+    end, "LSP references (Snacks)")
+    bmap("n", "gd", function()
+      Snacks.picker.lsp_definitions()
+    end, "LSP definitions (Snacks)")
   end,
 })

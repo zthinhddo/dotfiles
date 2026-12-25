@@ -2,8 +2,9 @@ return {
   "craftzdog/solarized-osaka.nvim",
   lazy = false,
   priority = 1000,
+  enabled = true,
   opts = {
-    -- style = "vivid", -- more saturated colors
+    style = "vivid", -- more saturated colors
     transparent = true,
     styles = {
       floats = "transparent",

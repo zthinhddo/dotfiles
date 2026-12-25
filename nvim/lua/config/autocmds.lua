@@ -6,6 +6,7 @@ vim.api.nvim_create_autocmd({ "BufEnter", "FileType" }, {
   desc = "Disable automatic comment continuation",
   callback = function(args)
     vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+    vim.opt_local.spell = false
   end,
 })
 
@@ -140,7 +141,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 })
 
 -- Custom command to switch back and forth my colorschemes (Markdown only)
-vim.api.nvim_create_user_command("SC", function()
+vim.api.nvim_create_user_command("READ", function()
   if vim.g.colors_name == "solarized-osaka" and vim.bo[vim.api.nvim_get_current_buf()].filetype == "markdown" then
     vim.cmd("colorscheme kanagawa-dragon")
     vim.print("Switched to kanagawa-dragon colorscheme")
